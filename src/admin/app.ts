@@ -137,8 +137,8 @@ function saveSetupBox(appSlug?: string | null, login?: string) {
   return h('div', { class: 'notice setup' },
     h('b', null, 'Настройте постоянно записване (еднократно, около 1 минута)'),
     h('p', null, login
-      ? `Сега промените на служителите минават през вашия GitHub вход (${login}) и спират, ако той изтече.`
-      : 'Сега служителите не могат да записват, докато администратор не влезе с GitHub.'),
+      ? `Сега промените на редакторите минават през вашия GitHub вход (${login}) и спират, ако той изтече.`
+      : 'Сега редакторите не могат да записват, докато администратор не влезе с GitHub.'),
     appSlug
       ? h('p', null, 'Остава последната стъпка: в GitHub изберете ', h('b', null, 'zaedno-za-tyah'), ' и натиснете зеления бутон ', h('b', null, 'Install'), '.')
       : h('p', null, 'Натиснете бутона. GitHub ще покаже зелен бутон ', h('b', null, 'Create GitHub App'), ', натиснете го. После изберете ', h('b', null, 'zaedno-za-tyah'), ' и натиснете ', h('b', null, 'Install'), '. Сайтът ще ви върне тук.'),
@@ -193,7 +193,7 @@ async function dashboard() {
     ...COLLECTIONS.map((c) => tile(`#/c/${c.key}`, c.icon, c.name, 'Преглед и редакция')),
     tile('#/pages', 'layout', 'Страници', 'Текстовете на всички страници'),
     tile('#/settings', 'phone', 'Контакти и меню', 'Телефони, имейл, адрес, работно време, меню'),
-    ...(user?.admin ? [tile('#/users', 'users', 'Служители', 'Кой може да влиза в панела')] : []),
+    ...(user?.admin ? [tile('#/users', 'users', 'Редактори', 'Кой може да влиза в панела')] : []),
   );
 }
 
@@ -558,7 +558,7 @@ async function route() {
 
 function loginView(noAccess?: string) {
   root.innerHTML = '';
-  const email = h('input', { type: 'text', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', required: true, placeholder: 'напр. galina' });
+  const email = h('input', { type: 'text', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', required: true, placeholder: 'напр. svetlana' });
   const pass = h('input', { type: 'password', autocomplete: 'current-password', required: true });
   const msg = h('p', { class: 'err', hidden: true });
   const submit = h('button', { class: 'btn big', type: 'submit' }, 'Вход');
@@ -598,10 +598,10 @@ async function usersView() {
   const listEl = h('div', { class: 'list' }, h('div', { class: 'loading-row' }, h('span', { class: 'spin' }), ' Зареждане…'));
   const saverEl = h('div', { class: 'muted small-note' });
   const name = h('input', { type: 'text', placeholder: 'Мария Иванова' });
-  const email = h('input', { type: 'text', autocapitalize: 'none', spellcheck: 'false', placeholder: 'galina' });
+  const email = h('input', { type: 'text', autocapitalize: 'none', spellcheck: 'false', placeholder: 'svetlana' });
   const pass = h('input', { type: 'text', value: genPassword() });
   const admin = h('input', { type: 'checkbox' });
-  const add = h('button', { class: 'btn', type: 'submit' }, 'Добави служител');
+  const add = h('button', { class: 'btn', type: 'submit' }, 'Добави редактор');
   const done = h('div', { class: 'notice', hidden: true });
   const form = h('form', { class: 'fields', onsubmit: (e: Event) => {
     e.preventDefault();
@@ -609,33 +609,33 @@ async function usersView() {
       const u = { name: name.value.trim(), email: email.value.trim(), password: pass.value, admin: admin.checked };
       await api.saveUser(u);
       done.innerHTML = '';
-      done.append(h('b', null, 'Готово. Изпратете на служителя:'),
+      done.append(h('b', null, 'Готово. Изпратете на редактора:'),
         h('pre', null, `Адрес: ${location.origin}/admin/\nПотребител: ${u.email}\nПарола: ${u.password}`),
-        h('small', null, 'Паролата не се пази никъде видимо. Служителят може да я смени след като влезе.'));
+        h('small', null, 'Паролата не се пази никъде видимо. Редакторят може да я смени след като влезе.'));
       done.hidden = false;
       name.value = ''; email.value = ''; pass.value = genPassword(); admin.checked = false;
       load();
     });
   } },
     h('div', { class: 'field' }, h('label', { class: 'flabel' }, 'Име'), name),
-    h('div', { class: 'field' }, h('label', { class: 'flabel' }, 'Потребителско име'), h('div', { class: 'hint' }, 'С него служителят влиза. Букви (латиница или кирилица), цифри, точка, тире или долна черта – напр. galina. Може и имейл.'), email),
+    h('div', { class: 'field' }, h('label', { class: 'flabel' }, 'Потребителско име'), h('div', { class: 'hint' }, 'С него редакторът влиза. Букви (латиница или кирилица), цифри, точка, тире или долна черта – напр. svetlana. Може и имейл.'), email),
     h('div', { class: 'field' }, h('label', { class: 'flabel' }, 'Начална парола'), h('div', { class: 'row' }, pass,
       h('button', { type: 'button', class: 'btn ghost small', onclick: () => { pass.value = genPassword(); } }, 'Нова'))),
-    h('label', { class: 'check' }, admin, h('span', null, 'Може да добавя и други служители')),
+    h('label', { class: 'check' }, admin, h('span', null, 'Може да добавя и други редактори')),
     add,
   );
-  shell('Служители', back('#/', 'Начало'),
+  shell('Редактори', back('#/', 'Начало'),
     h('p', { class: 'lead' }, 'Хората тук влизат с потребителско име и парола и могат да редактират всичко в сайта.'),
     h('div', { class: 'editor-grid' },
       h('div', null, listEl, saverEl),
-      h('aside', { class: 'side' }, h('div', { class: 'card' }, h('h2', null, 'Нов служител'), form), done),
+      h('aside', { class: 'side' }, h('div', { class: 'card' }, h('h2', null, 'Нов редактор'), form), done),
     ),
   );
   async function load() {
     try {
       const { users, saver, permanent, appSlug } = await api.listUsers();
       listEl.innerHTML = '';
-      if (!users.length) listEl.append(h('p', { class: 'muted empty' }, 'Още няма добавени служители.'));
+      if (!users.length) listEl.append(h('p', { class: 'muted empty' }, 'Още няма добавени редактори.'));
       for (const u of users) {
         listEl.append(h('div', { class: 'list-item' },
           h('div', { class: 'li-main' }, h('span', { class: 'thumb' }, icon('users', 20)),
@@ -660,7 +660,7 @@ async function usersView() {
       }
       saverEl.innerHTML = '';
       saverEl.append(permanent
-        ? h('span', null, '✓ Записването на служителите е настроено за постоянно. Не е нужно администраторът да влиза.')
+        ? h('span', null, '✓ Записването на редакторите е настроено за постоянно. Не е нужно администраторът да влиза.')
         : saveSetupBox(appSlug, saver?.login));
     } catch (e) { listEl.innerHTML = ''; listEl.append(h('p', { class: 'err' }, niceError(e))); }
   }
