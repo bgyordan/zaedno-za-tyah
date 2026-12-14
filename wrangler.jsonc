@@ -17,8 +17,8 @@
   "kv_namespaces": [{ "binding": "USERS" }],
   "vars": {
     "REPO": "bgyordan/zaedno-za-tyah",
-    // GitHub OAuth app „Заедно за тях – админ панел“ (bgyordan) – попълва се след създаването ѝ. Client ID не е тайна.
-    "GITHUB_CLIENT_ID": ""
+    // GitHub OAuth app „Заедно за тях – админ панел“ (bgyordan) Client ID не е тайна.
+    "GITHUB_CLIENT_ID": "Ov23liVb86XNIWpnwiPr"
   }
   // Secrets (set in the Cloudflare dashboard, never committed):
   //   GITHUB_CLIENT_SECRET  – секретът на GitHub OAuth приложението (Settings → Variables and Secrets)
