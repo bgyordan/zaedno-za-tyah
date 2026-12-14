@@ -1,0 +1,8 @@
+---
+import { settings, tel } from '../lib/util';
+---
+<div class="contacts-inline">
+  {settings.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
+  {settings.phone && <a href={tel(settings.phone)}>{settings.phone}</a>}
+  {!settings.email && !settings.phone && <a href="/kontakti/">Контакти →</a>}
+</div>

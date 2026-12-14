@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zaedno-za-tyah-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/admin/pro/config.yml"]
+  },
+  // Формата за контакт е изключена: csop-varna.bg ползва Google Workspace за поща и Cloudflare Email Routing
+  // не може да се включи без да се сменят MX записите. При собствен домейн – виж README.
+  // Admin panel editors and sessions. Wrangler creates the namespace on the first deploy.
+  "kv_namespaces": [{ "binding": "USERS" }],
+  "vars": {
+    "REPO": "bgyordan/zaedno-za-tyah",
+    // GitHub OAuth app „Заедно за тях – админ панел“ (bgyordan) – попълва се след създаването ѝ. Client ID не е тайна.
+    "GITHUB_CLIENT_ID": ""
+  }
+  // Secrets (set in the Cloudflare dashboard, never committed):
+  //   GITHUB_CLIENT_SECRET  – секретът на GitHub OAuth приложението (Settings → Variables and Secrets)
+}

@@ -1,0 +1,14 @@
+title: Новини
+slug: novini
+description: Новини и инициативи на Сдружение „Заедно за тях“.
+hero:
+  label: Новини
+  title: Какво *се случва*
+sections:
+  - type: posts
+    count: 60
+    filters: true
+    empty: Скоро тук ще публикуваме новини от сдружението.
+  - type: events
+    label: Събития
+    heading: Предстоящи *събития*
