@@ -1,0 +1,34 @@
+site_name: Сдружение „Заедно за тях“
+tagline: Родители на децата от ЦСОП – Варна
+logo: /logo.svg
+phone: ""
+phone2: ""
+email: ""
+facebook: ""
+legal_name: Сдружение с нестопанска цел „Заедно за тях“
+eik: "209064593"
+address: ул. „Петко Стайнов“ № 7, п.к. 9009, гр. Варна
+footer_text: © {year} Сдружение с нестопанска цел „Заедно за тях“ · Определено за дейност в обществена полза
+about: Сдружение на родители на децата от Центъра за специална образователна подкрепа – Варна. Заедно правим повече за нашите деца.
+csop_link: https://csop-varna.bg/
+hours: []
+people:
+  - { role: Председател на УС, name: Светлана Тодорова Йорданова }
+  - { role: Член на УС, name: Деница Димитрова Янева }
+  - { role: Член на УС, name: Диана Христова Маркова-Вангелова }
+map: https://maps.google.com/maps?q=%D1%83%D0%BB.%20%D0%9F%D0%B5%D1%82%D0%BA%D0%BE%20%D0%A1%D1%82%D0%B0%D0%B9%D0%BD%D0%BE%D0%B2%207%2C%20%D0%92%D0%B0%D1%80%D0%BD%D0%B0&z=16&output=embed
+menu:
+  - { text: Начало, link: / }
+  - text: За нас
+    link: /za-nas/
+    children:
+      - { text: Кои сме ние, link: /za-nas/ }
+      - { text: Документи, link: /dokumenti/ }
+  - { text: Събития, link: /events/ }
+  - { text: Новини, link: /novini/ }
+  - { text: Контакти, link: /kontakti/ }
+join_button: { text: Как да помогнете, link: /pomognete/ }
+categories:
+  - { name: Новини, slug: novini-k }
+  - { name: Събития, slug: sabitiya }
+  - { name: Инициативи, slug: initsiativi }

@@ -1,0 +1,9 @@
+title: Контакти
+slug: kontakti
+description: Как да се свържете със Сдружение „Заедно за тях“, Варна.
+hero:
+  label: Контакти
+  title: Свържете се *с нас*
+sections:
+  - type: contact
+    form: false
