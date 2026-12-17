@@ -96,6 +96,7 @@ export const PAGES: { file: string; name: string; url: string }[] = [
   { file: 'dokumenti', name: 'Документи', url: '/dokumenti/' },
   { file: 'kontakti', name: 'Контакти', url: '/kontakti/' },
   { file: 'poveritelnost', name: 'Поверителност', url: '/poveritelnost/' },
+  { file: 'en', name: 'English (английската версия)', url: '/en/' },
 ];
 
 export type Coll = {

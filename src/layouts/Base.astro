@@ -10,17 +10,26 @@ import '@fontsource/sofia-sans/latin-600.css';
 import '../styles/site.css';
 import '../styles/zaedno.css';
 import { settings, tel } from '../lib/util';
-interface Props { title: string; description?: string; image?: string; }
-const { title, description, image } = Astro.props;
+import { T, type Lang } from '../lib/i18n';
+interface Props { title: string; description?: string; image?: string; lang?: Lang; }
+const { title, description, image, lang = 'bg' } = Astro.props;
+const t = T[lang];
+const en = lang === 'en' ? settings.en || {} : null;
+const menu = (en?.menu || settings.menu) as typeof settings.menu;
+const joinBtn = en ? en.join_button : settings.join_button;
+const about = en ? en.about : settings.about;
+const address = en?.address || settings.address;
+const home = en ? '/en/' : '/';
 const path = decodeURI(Astro.url.pathname);
-const fullTitle = title === 'Начало' ? `${settings.site_name} – ${settings.tagline}` : `${title} – ${settings.site_name}`;
-const isActive = (link: string) => (link === '/' ? path === '/' : path.startsWith(link));
+const siteName = en ? 'We are together for them' : settings.site_name;
+const fullTitle = title === 'Начало' || (en && path === '/en/') ? `${siteName} – ${en?.tagline || settings.tagline}` : `${title} – ${siteName}`;
+const isActive = (link: string) => (link === '/' || link === '/en/' ? path === link : !link.includes('#') && path.startsWith(link));
 const year = new Date().getFullYear();
-const flatMenu = settings.menu.flatMap((m) => [m, ...(m.children || [])]).filter((m, i, all) => all.findIndex((x) => x.link === m.link) === i);
+const flatMenu = menu.flatMap((m) => [m, ...(m.children || [])]).filter((m, i, all) => all.findIndex((x) => x.link === m.link) === i);
 const hasContact = !!(settings.phone || settings.email);
 ---
 <!doctype html>
-<html lang="bg">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,8 +37,10 @@ const hasContact = !!(settings.phone || settings.email);
   {description && <meta name="description" content={description} />}
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="bg_BG" />
-  <meta property="og:site_name" content={settings.site_name} />
+  <meta property="og:locale" content={en ? "en_GB" : "bg_BG"} />
+  <link rel="alternate" hreflang="bg" href={new URL("/", Astro.site)} />
+  <link rel="alternate" hreflang="en" href={new URL("/en/", Astro.site)} />
+  <meta property="og:site_name" content={siteName} />
   <meta property="og:title" content={fullTitle} />
   {description && <meta property="og:description" content={description} />}
   <meta property="og:image" content={new URL(image || '/logo.png', Astro.site)} />
@@ -40,29 +51,32 @@ const hasContact = !!(settings.phone || settings.email);
   <link rel="alternate" type="application/rss+xml" title={settings.site_name} href="/feed/" />
 </head>
 <body>
-  <a class="skip" href="#main">Към съдържанието</a>
+  <a class="skip" href="#main">{t.skip}</a>
   <script is:inline>try { if (localStorage.getItem('zaedno_big') === '1') document.documentElement.classList.add('big'); } catch (e) {}</script>
   <div class="topbar">
     <div class="wrap topbar-in">
       <p>
-        <span class="tb-item">Сдружение на родителите на децата от <a href={settings.csop_link || 'https://csop-varna.bg/'}>ЦСОП – Варна</a></span>
+        <span class="tb-item">{t.parents} <a href={en ? 'https://csop-varna.bg/en' : settings.csop_link || 'https://csop-varna.bg/'}>{t.csop}</a></span>
         {settings.phone && <a class="tb-item" href={tel(settings.phone)}>☎ {settings.phone}</a>}
         {settings.email && <a class="tb-item" href={`mailto:${settings.email}`}>{settings.email}</a>}
       </p>
-      <button type="button" class="textsize" id="textsize" aria-pressed="false" title="По-едър текст"><span aria-hidden="true">А<sup>+</sup></span> По-едър текст</button>
+      <div class="tb-right">
+        <a class="langsw" href={t.otherHref} hreflang={t.otherLang} lang={t.otherLang}>{t.other}</a>
+        <button type="button" class="textsize" id="textsize" aria-pressed="false" title={t.bigTitle}><span aria-hidden="true">{en ? 'A' : 'А'}<sup>+</sup></span> {t.bigText}</button>
+      </div>
     </div>
   </div>
   <header class="header">
     <div class="wrap header-in">
-      <a href="/" class="brand" aria-label="Заедно за тях – начало">
+      <a href={home} class="brand" aria-label={en ? 'We are together for them – home' : 'Заедно за тях – начало'}>
         <img src={settings.logo} alt="" width="62" height="52" />
-        <span class="brand-name"><b>Заедно <i>за тях</i></b><small>Сдружение на родители · Варна</small></span>
+        <span class="brand-name">{en ? <b>Together <i>for them</i></b> : <b>Заедно <i>за тях</i></b>}<small>{t.brandSmall}</small></span>
       </a>
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Отвори менюто" aria-controls="main-nav" />
-      <label for="nav-toggle" class="burger" aria-hidden="true"><span></span><em>Меню</em></label>
-      <nav class="nav" id="main-nav" aria-label="Основно меню">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" data-open={t.openMenu} data-close={t.closeMenu} aria-label={t.openMenu} aria-controls="main-nav" />
+      <label for="nav-toggle" class="burger" aria-hidden="true"><span></span><em>{t.menu}</em></label>
+      <nav class="nav" id="main-nav" aria-label={en ? "Main menu" : "Основно меню"}>
         <ul>
-          {settings.menu.map((m) => (
+          {menu.map((m) => (
             <li class={m.children?.length ? 'has-sub' : ''}>
               <a href={m.link} class={isActive(m.link) ? 'active' : ''}>{m.text}</a>
               {m.children?.length && (
@@ -71,11 +85,11 @@ const hasContact = !!(settings.phone || settings.email);
             </li>
           ))}
         </ul>
-        {settings.join_button && <a class="join" href={settings.join_button.link}>{settings.join_button.text}</a>}
+        {joinBtn && <a class="join" href={joinBtn.link}>{joinBtn.text}</a>}
         {hasContact && (
           <div class="nav-extra">
-            <p class="nav-extra-t">Свържете се с нас</p>
-            {settings.phone && <a class="nav-call" href={tel(settings.phone)}><span>Телефон</span><b>{settings.phone}</b></a>}
+            <p class="nav-extra-t">{t.contactUs}</p>
+            {settings.phone && <a class="nav-call" href={tel(settings.phone)}><span>{t.phone}</span><b>{settings.phone}</b></a>}
             {settings.email && <p class="nav-extra-s"><a href={`mailto:${settings.email}`}>{settings.email}</a></p>}
           </div>
         )}
@@ -87,46 +101,46 @@ const hasContact = !!(settings.phone || settings.email);
     <svg class="footer-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34c120-22 260-30 410-14 170 18 300 30 470 10 180-21 330-28 560 6V60H0z" /></svg>
     <div class="wrap footer-grid">
       <div class="footer-about">
-        <a href="/" class="footer-brand"><img src={settings.logo} alt="" width="70" height="58" class="footer-logo" /><span><b>Заедно <i>за тях</i></b><small>Сдружение с нестопанска цел</small></span></a>
-        {settings.about && <p>{settings.about}</p>}
+        <a href={home} class="footer-brand"><img src={settings.logo} alt="" width="70" height="58" class="footer-logo" /><span>{en ? <b>Together <i>for them</i></b> : <b>Заедно <i>за тях</i></b>}<small>{t.ngo}</small></span></a>
+        {about && <p>{about}</p>}
       </div>
       <div>
-        <h4>Навигация</h4>
-        <ul>{flatMenu.map((m) => <li><a href={m.link}>{m.text}</a></li>)}{settings.join_button && <li><a href={settings.join_button.link}>{settings.join_button.text}</a></li>}</ul>
+        <h4>{t.nav}</h4>
+        <ul>{flatMenu.map((m) => <li><a href={m.link}>{m.text}</a></li>)}{joinBtn && <li><a href={joinBtn.link}>{joinBtn.text}</a></li>}</ul>
       </div>
       <div>
-        <h4>Контакти</h4>
+        <h4>{t.contacts}</h4>
         <ul>
-          {settings.address && <li>{settings.address}</li>}
+          {address && <li>{address}</li>}
           {settings.phone && <li><a href={tel(settings.phone)}>{settings.phone}</a>{settings.phone2 && <> · <a href={tel(settings.phone2)}>{settings.phone2}</a></>}</li>}
           {settings.email && <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>}
           {settings.facebook && <li><a href={settings.facebook} target="_blank" rel="noopener">Facebook</a></li>}
         </ul>
       </div>
       <div class="footer-help">
-        <h4>Заедно с</h4>
-        <p><a href={settings.csop_link || 'https://csop-varna.bg/'} target="_blank" rel="noopener">Център за специална образователна подкрепа – Варна ↗</a></p>
-        <a class="btn small" href="/pomognete/">Как да помогнете →</a>
+        <h4>{t.with}</h4>
+        <p><a href={en ? 'https://csop-varna.bg/en' : settings.csop_link || 'https://csop-varna.bg/'} target="_blank" rel="noopener">{t.csopFull} ↗</a></p>
+        <a class="btn small" href={t.helpLink}>{t.help} →</a>
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <p>{settings.footer_text.replace('{year}', String(year))}{settings.eik && <> · ЕИК {settings.eik}</>}</p>
-      <nav class="legal" aria-label="Правна информация">
-        <a href="/dokumenti/">Документи</a>
-        <a href="/poveritelnost/">Поверителност</a>
+      <p>{en ? `© ${year} Non-profit association „Заедно за тях“ (We are together for them) · Designated for public-benefit activity` : settings.footer_text.replace('{year}', String(year))}{settings.eik && <> · {t.eik} {settings.eik}</>}</p>
+      <nav class="legal" aria-label={t.legal}>
+        <a href="/dokumenti/" hreflang="bg">{t.docs}</a>
+        <a href="/poveritelnost/" hreflang="bg">{t.privacy}</a>
       </nav>
     </div>
   </footer>
   <div class="cookie-note" id="cookie-note" hidden>
-    <p><b>Без проследяване.</b> Сайтът не използва бисквитки за анализ или реклама. <a href="/poveritelnost/">Поверителност</a></p>
-    <button type="button" class="btn small" id="cookie-ok">Разбрах</button>
+    <p><b>{t.cookieB}</b> {t.cookie} <a href="/poveritelnost/">{t.privacy}</a></p>
+    <button type="button" class="btn small" id="cookie-ok">{t.ok}</button>
   </div>
   <script is:inline>
     (function () {
       var t = document.getElementById('nav-toggle'), nav = document.getElementById('main-nav');
       if (!t || !nav) return;
       function fit() { var h = t.closest('.header'); if (h) nav.style.setProperty('--nav-top', Math.max(0, h.getBoundingClientRect().bottom) + 'px'); }
-      t.addEventListener('change', function () { fit(); t.setAttribute('aria-label', t.checked ? 'Затвори менюто' : 'Отвори менюто'); });
+      t.addEventListener('change', function () { fit(); t.setAttribute('aria-label', t.checked ? t.dataset.close : t.dataset.open); });
       window.addEventListener('resize', function () { if (t.checked) fit(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && t.checked) { t.checked = false; t.dispatchEvent(new Event('change')); } });
       nav.addEventListener('click', function (e) { if (e.target.closest('a') && t.checked) { t.checked = false; } });

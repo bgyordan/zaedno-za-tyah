@@ -568,6 +568,10 @@ collections:
     label: Поверителност
     file: src/content/pages/poveritelnost.yml
     fields: *id006
+  - name: en
+    label: English
+    file: src/content/pages/en.yml
+    fields: *id006
 - name: settings
   label: Настройки на сайта
   files:

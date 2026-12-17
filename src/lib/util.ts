@@ -13,6 +13,7 @@ export type Settings = {
   phone2?: string; about?: string; map?: string; join_button?: { text: string; link: string };
   hours?: { day: string; time: string }[]; people?: { role: string; name: string }[];
   categories: { name: string; slug: string }[];
+  en?: { tagline?: string; about?: string; address?: string; menu?: { text: string; link: string }[]; join_button?: { text: string; link: string }; people?: { role: string; name: string }[] };
 };
 export const settings = yamlLoad(fs.readFileSync('src/data/settings.yml', 'utf8')) as Settings;
 export const tel = (p?: string) => 'tel:' + (p || '').replace(/[^+\d]/g, '');
