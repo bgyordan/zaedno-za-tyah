@@ -1,10 +1,12 @@
 ---
 import { form, type Lang } from '../lib/i18n';
+import { settings } from '../lib/util';
 const { lang = 'bg' } = Astro.props as { lang?: Lang };
 const f = form[lang];
 ---
-<form class="cform" method="post" action="/api/contact" data-contact data-sending={f.sending} data-ok={f.ok} data-err={f.err}>
+<form class="cform" method="post" action="/api/contact" data-contact data-sending={f.sending} data-ok={f.ok} data-err={f.err} data-limit={f.limit} data-bot={f.bot}>
   <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="t" value="" />
   <div class="row2">
     <label>{f.name}*<input name="name" required maxlength="120" autocomplete="name" /></label>
     <label>{f.email}*<input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
@@ -16,11 +18,15 @@ const f = form[lang];
   <label>{f.message}*<textarea name="message" required rows="6" maxlength="5000"></textarea></label>
   <label class="hp" aria-hidden="true">{f.hp}<input name="website" tabindex="-1" autocomplete="off" /></label>
   <label class="consent"><input type="checkbox" name="consent" required /> <span>{f.consent} (<a href={f.privacyHref} hreflang="bg">{f.privacy}</a>).</span></label>
+  {settings.turnstile_sitekey && <div class="cf-turnstile" data-sitekey={settings.turnstile_sitekey} data-language={lang} data-appearance="interaction-only" data-theme="light"></div>}
   <button class="btn" type="submit">{f.send}</button>
   <p class="cform-msg" role="status" aria-live="polite"></p>
 </form>
+{settings.turnstile_sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
   document.querySelectorAll<HTMLFormElement>('form[data-contact]').forEach((f) => {
+    const stamp = f.querySelector<HTMLInputElement>('input[name="t"]');
+    if (stamp) stamp.value = String(Date.now());
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const msg = f.querySelector('.cform-msg')!;
@@ -29,11 +35,16 @@ const f = form[lang];
       try {
         const r = await fetch(f.action, { method: 'POST', body: new FormData(f) });
         const j = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(j.error || 'Error');
-        f.reset(); msg.textContent = f.dataset.ok || ''; msg.classList.add('ok');
+        if (!r.ok) throw new Error(j.code || 'err');
+        f.reset(); if (stamp) stamp.value = String(Date.now());
+        msg.textContent = f.dataset.ok || ''; msg.classList.add('ok');
       } catch (err) {
-        msg.textContent = f.dataset.err || ''; msg.classList.add('err');
-      } finally { btn.disabled = false; }
+        const code = (err as Error).message;
+        msg.textContent = (code === 'limit' ? f.dataset.limit : code === 'bot' ? f.dataset.bot : f.dataset.err) || ''; msg.classList.add('err');
+      } finally {
+        btn.disabled = false;
+        (window as any).turnstile?.reset(f.querySelector('.cf-turnstile'));
+      }
     });
   });
 </script>

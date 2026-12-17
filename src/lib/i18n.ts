@@ -30,11 +30,15 @@ export const form = {
     consent: 'Съгласен/на съм данните ми да бъдат използвани за отговор на запитването ми', privacy: 'Поверителност', privacyHref: '/poveritelnost/',
     send: 'Изпрати', sending: 'Изпращане…', ok: 'Благодарим! Съобщението е изпратено. Ще се свържем с вас скоро.',
     err: 'Съобщението не можа да бъде изпратено. Моля, пишете ни директно на имейл.',
+    limit: 'Изпратихте няколко съобщения за кратко време. Моля, опитайте отново по-късно или пишете ни на имейл.',
+    bot: 'Проверката „човек ли сте“ не мина. Презаредете страницата и опитайте отново.',
   },
   en: {
     name: 'Name', email: 'Email', phone: 'Phone', subject: 'Subject', message: 'Message', hp: 'Do not fill in',
     consent: 'I agree that my details may be used to reply to my message', privacy: 'Privacy', privacyHref: '/poveritelnost/',
     send: 'Send', sending: 'Sending…', ok: 'Thank you! Your message has been sent. We will get back to you soon.',
     err: 'The message could not be sent. Please email us directly.',
+    limit: 'You have sent several messages in a short time. Please try again later or email us.',
+    bot: 'The “are you human” check did not pass. Please reload the page and try again.',
   },
 } as const;

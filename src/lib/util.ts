@@ -8,7 +8,7 @@ export const mdInline = (s?: string) => (s ? (marked.parseInline(s, { async: fal
 export const accent = (s?: string) => mdInline(s);
 
 export type Settings = {
-  site_name: string; tagline: string; logo: string; phone?: string; email?: string; facebook?: string; csop_link?: string;
+  site_name: string; tagline: string; logo: string; phone?: string; email?: string; facebook?: string; csop_link?: string; turnstile_sitekey?: string;
   footer_text: string; legal_name?: string; eik?: string; address?: string; menu: { text: string; link: string; children?: { text: string; link: string }[] }[];
   phone2?: string; about?: string; map?: string; join_button?: { text: string; link: string };
   hours?: { day: string; time: string }[]; people?: { role: string; name: string }[];
