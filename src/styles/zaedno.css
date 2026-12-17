@@ -169,3 +169,10 @@ a.card:hover { border-color: var(--accent); }
   .values .num { width: 2.1rem; height: 2.1rem; }
   .topbar p .tb-item:first-child { display: inline; font-size: .85rem; }
 }
+
+/* езиков превключвател */
+.tb-right { display: flex; align-items: center; gap: 1rem; flex: none; }
+.langsw { color: #fff; font-weight: 600; font-size: .9rem; text-decoration: none; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: .2rem .8rem; line-height: 1.4; }
+.langsw:hover, .langsw:focus-visible { background: rgba(255, 255, 255, .14); color: #fff; }
+@media (max-width: 640px) { .tb-right { gap: .6rem; } .tb-right .textsize { font-size: 0; } .tb-right .textsize span { font-size: .95rem; } }
+@media (max-width: 640px) { .topbar a.tb-item[href^="mailto:"], .topbar a.tb-item[href^="tel:"] { display: none; } }

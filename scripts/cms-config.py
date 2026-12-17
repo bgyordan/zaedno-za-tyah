@@ -64,7 +64,7 @@ page_fields = [
   opt(mdw('body', 'Основен текст (за прости страници)')),
   {'name': 'sections', 'label': 'Секции на страницата', 'widget': 'list', 'required': False, 'types': types, 'typeKey': 'type', 'summary': '{{fields.label}} {{fields.heading}}'},
 ]
-PAGES = [('home', 'Начало'), ('za-nas', 'За нас'), ('pomognete', 'Как да помогнете'), ('novini', 'Новини'), ('dokumenti', 'Документи'), ('kontakti', 'Контакти'), ('poveritelnost', 'Поверителност')]
+PAGES = [('home', 'Начало'), ('za-nas', 'За нас'), ('pomognete', 'Как да помогнете'), ('novini', 'Новини'), ('dokumenti', 'Документи'), ('kontakti', 'Контакти'), ('poveritelnost', 'Поверителност'), ('en', 'English')]
 
 config = {
   'backend': {'name': 'github', 'repo': REPO, 'branch': 'main', 'base_url': SITE, 'auth_endpoint': 'api/auth',

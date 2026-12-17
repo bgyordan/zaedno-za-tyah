@@ -1,0 +1,92 @@
+title: Together for them
+slug: en
+lang: en
+description: „Заедно за тях“ (We are together for them) – a non-profit association of the parents of children at the Centre for Special Educational Support, Varna, Bulgaria.
+hero:
+  style: home
+  label: Parents’ association · CSOP Varna
+  title: Together *for them*
+  text: We are parents of children at the Centre for Special Educational Support in Varna, Bulgaria. We joined forces to support our children, the centre and the people who work with them every day.
+  buttons:
+    - text: About us
+      link: '#about'
+    - text: How to help
+      link: '#help'
+      outline: true
+sections:
+  - type: text
+    anchor: about
+    label: About us
+    heading: Parents *working together*
+    body: |-
+      Our children attend the **Centre for Special Educational Support – Varna** (CSOP Varna), where teachers, speech therapists, psychologists and therapists work with them every day. As parents, we want to be part of the centre’s life, not only at home.
+
+      In 2026 we founded the **non-profit association „Заедно за тях“** (We are together for them). Through it we organise celebrations and charity events, raise funds and materials, look for partners and speak up for the needs of children with special educational needs.
+
+      The association is an independent legal entity and is not part of the centre. We work closely with the team of [CSOP Varna](https://csop-varna.bg/en).
+    facts:
+      - { label: Name, value: Сдружение с нестопанска цел „Заедно за тях“ (We are together for them) }
+      - { label: UIC, value: "209064593" }
+      - { label: Seat, value: "7 Petko Staynov St., Varna, Bulgaria" }
+      - { label: Status, value: Designated for public-benefit activity }
+  - type: cards
+    style: soft
+    label: What we do
+    heading: How we *help*
+    columns: 4
+    items:
+      - title: Celebrations and workshops
+        text: Charity bazaars, celebrations and creative workshops for the children.
+      - title: Support for the centre
+        text: Proposals and help for a better learning and therapy environment at CSOP Varna.
+      - title: Projects and partners
+        text: We take part in programmes and projects and look for partners among institutions, businesses and organisations.
+      - title: More understanding
+        text: We raise awareness of the needs of children with special educational needs and their families.
+  - type: list
+    style: values
+    anchor: aims
+    label: Our aims
+    heading: What we *work for*
+    items:
+      - To support the development of CSOP Varna, including proposals to state and municipal bodies on the education of the children.
+      - To support the social inclusion of children and young people in a disadvantaged position.
+      - To raise awareness among the public, institutions and businesses of the needs of people with disabilities and vulnerable groups.
+      - To promote inclusive education, early diagnosis, therapeutic support and employment.
+      - To support innovation and new technologies in the education of children with special educational needs.
+  - type: cards
+    style: people
+    label: Management
+    heading: Management *Board*
+    intro: The association is run by its General Assembly and a Management Board elected for five years.
+    columns: 3
+    items:
+      - meta: Chair of the Board
+        title: Svetlana Yordanova
+      - meta: Board member
+        title: Denitsa Yaneva
+      - meta: Board member
+        title: Diana Markova-Vangelova
+  - type: cards
+    style: steps
+    anchor: help
+    label: Support
+    heading: How to *help*
+    columns: 2
+    items:
+      - meta: Donation
+        title: Financial support
+        text: Donations go to celebrations, workshops, materials and projects for the children. Our bank account will be published here.
+      - meta: Bazaar
+        title: A gift with a cause
+        text: At our charity bazaars you can buy items handmade by the children and their parents.
+      - meta: Time and skills
+        title: Volunteering
+        text: Help with organising events, photography, transport or small repairs – every pair of hands is welcome.
+      - meta: Materials
+        title: Learning and therapy materials
+        text: Educational, sensory and art materials. Please contact us first, so that your gift is truly useful.
+  - type: contact
+    anchor: contact
+    label: Contact
+    heading: Get in *touch*

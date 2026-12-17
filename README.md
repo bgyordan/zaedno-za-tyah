@@ -63,9 +63,15 @@ npx wrangler dev   # сайтът + /api (входа в админ панела)
 4. **Връзка от csop-varna.bg:** само препратка към `https://zaedno.csop-varna.bg` (напр. във футъра или на
    „Дарителство“), без отделна рубрика.
 
-### Форма за контакт (по-късно)
+### Форма за контакт
 
-Формата е изключена. Cloudflare Email Routing изисква MX записите на домейна да сочат към Cloudflare, а
-`csop-varna.bg` ползва Google Workspace. Ако сдружението си вземе собствен домейн, на него се включва Email
-Routing, връща се редът `send_email` в `wrangler.jsonc` (виж zora1912) и в секцията „Контакти и форма“ се
-отбелязва „Покажи формата“.
+Формата праща писмата на `zaednozatqh@gmail.com` през Cloudflare Email Routing, включен **само за поддомейна**
+`zaedno.csop-varna.bg` (Email Routing → Settings → Subdomains). MX записите на `csop-varna.bg` (Google Workspace)
+не се пипат. Получателят е потвърден адрес в Email Routing → Destination addresses. Подателят е
+`forma@zaedno.csop-varna.bg`; „Отговор“ в пощата отговаря направо на човека, който е писал.
+
+### Английска версия
+
+`/en/` – една страница с обща информация (за нас, цели, УС, как да помогнете, контакти и форма), без новини и
+събития. Текстът ѝ е в `src/content/pages/en.yml` (в админ панела: Страници → English), а менюто и футърът на
+английски – в `src/data/settings.yml` под `en:`. Надписите по шаблоните са в `src/lib/i18n.ts`.

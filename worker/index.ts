@@ -381,14 +381,15 @@ async function contact(request: Request, env: Env): Promise<Response> {
   const phone = clean(f.get('phone'), 40).replace(/\n/g, ' ');
   const subject = clean(f.get('subject'), 200).replace(/\n/g, ' ');
   const message = clean(f.get('message'), 5000);
-  if (!name || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'Моля, попълнете задължителните полета.' }, 400);
+  if (!name || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'Моля, попълнете задължителните полета. / Please fill in the required fields.' }, 400);
   if (!env.MAIL || !env.CONTACT_TO || !env.CONTACT_FROM) return json({ error: 'Формата още не е настроена.' }, 503);
 
   const msg = createMimeMessage();
   msg.setSender({ name: 'Сайт „Заедно за тях“', addr: env.CONTACT_FROM });
   msg.setRecipient(env.CONTACT_TO);
   msg.setHeader('Reply-To', new Mailbox({ name: name.replace(/[<>",]/g, ''), addr: email }));
-  msg.setSubject(`Съобщение от сайта: ${subject || name}`);
+  const isEn = clean(f.get('lang'), 4) === 'en';
+  msg.setSubject(`${isEn ? 'Съобщение от сайта (EN)' : 'Съобщение от сайта'}: ${subject || name}`);
   msg.addMessage({
     contentType: 'text/plain',
     data: `Име: ${name}\nИмейл: ${email}\nТелефон: ${phone || '-'}\nТема: ${subject || '-'}\n\n${message}\n`,

@@ -5,7 +5,12 @@ import PostCard from './PostCard.astro';
 import Contacts from './Contacts.astro';
 import ContactForm from './ContactForm.astro';
 import Gallery from './Gallery.astro';
-const { sections } = Astro.props;
+import { T, type Lang } from '../lib/i18n';
+const { sections, lang = 'bg' } = Astro.props as { sections: any[]; lang?: Lang };
+const t = T[lang];
+const en = lang === 'en' ? settings.en || {} : null;
+const address = en?.address || settings.address;
+const people = en?.people || settings.people;
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const docs = (await getCollection('documents')).sort((a, b) => a.data.order - b.data.order);
 const events = (await getCollection('events')).sort((a, b) => +a.data.start - +b.data.start);
@@ -214,22 +219,22 @@ const lines = (t?: string) => (t || '').split('\n');
         <>
           <div class={s.form === false ? 'contact-grid visit' : 'contact-grid'}>
             <div class="contact-info">
-              <h3>Адрес</h3>
-              <p class="big-text">{settings.address}</p>
-              {settings.phone && <><h3>Телефон</h3><p class="big-text"><a href={tel(settings.phone)}>{settings.phone}</a>{settings.phone2 && <><br /><a href={tel(settings.phone2)}>{settings.phone2}</a></>}</p></>}
-              {settings.email && <><h3>Имейл</h3><p class="big-text"><a href={`mailto:${settings.email}`}>{settings.email}</a></p></>}
-              {!hasContact && <p class="note">Телефон и имейл за връзка ще бъдат публикувани съвсем скоро.</p>}
-              {settings.hours && settings.hours.length > 0 && <><h3>Работно време</h3><dl class="hours">{settings.hours.map((h) => <><dt>{h.day}</dt><dd>{h.time}</dd></>)}</dl></>}
-              {settings.people && settings.people.length > 0 && <><h3>Управителен съвет</h3><dl class="hours">{settings.people.map((h) => <><dt>{h.role}</dt><dd>{h.name}</dd></>)}</dl></>}
-              {settings.eik && <p class="small">{settings.legal_name}{settings.legal_name && ' · '}ЕИК {settings.eik}</p>}
+              <h3>{t.address}</h3>
+              <p class="big-text">{address}</p>
+              {settings.phone && <><h3>{t.phone}</h3><p class="big-text"><a href={tel(settings.phone)}>{settings.phone}</a>{settings.phone2 && <><br /><a href={tel(settings.phone2)}>{settings.phone2}</a></>}</p></>}
+              {settings.email && <><h3>{t.email}</h3><p class="big-text"><a href={`mailto:${settings.email}`}>{settings.email}</a></p></>}
+              {!hasContact && <p class="note">{t.soon}</p>}
+              {settings.hours && settings.hours.length > 0 && <><h3>{t.hours}</h3><dl class="hours">{settings.hours.map((h) => <><dt>{h.day}</dt><dd>{h.time}</dd></>)}</dl></>}
+              {people && people.length > 0 && <><h3>{t.board}</h3><dl class="hours">{people.map((h) => <><dt>{h.role}</dt><dd>{h.name}</dd></>)}</dl></>}
+              {settings.eik && <p class="small">{settings.legal_name}{settings.legal_name && ' · '}{t.eik} {settings.eik}</p>}
               {settings.facebook && <p><a href={settings.facebook} target="_blank" rel="noopener">Facebook</a></p>}
             </div>
             {s.form === false
-              ? (settings.map && <div class="map"><iframe src={settings.map} title="Карта – как да ни намерите" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>)
-              : <div class="contact-form"><h3>Пишете ни</h3><p class="small">Ако имате въпроси или искате да се свържете с нас, изпратете съобщение.</p><ContactForm /></div>}
+              ? (settings.map && <div class="map"><iframe src={settings.map} title={t.mapTitle} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>)
+              : <div class="contact-form"><h3>{t.writeUs}</h3><p class="small">{t.writeUsText}</p><ContactForm lang={lang} /></div>}
           </div>
           {s.form !== false && s.map !== false && settings.map && (
-            <div class="map"><iframe src={settings.map} title="Карта – как да ни намерите" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+            <div class="map"><iframe src={settings.map} title={t.mapTitle} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
           )}
         </>
       )}

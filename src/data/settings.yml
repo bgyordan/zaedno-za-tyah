@@ -3,8 +3,8 @@ tagline: Родители на децата от ЦСОП – Варна
 logo: /logo.svg
 phone: ""
 phone2: ""
-email: ""
-facebook: ""
+email: zaednozatqh@gmail.com
+facebook: https://www.facebook.com/profile.php?id=61597581596915
 legal_name: Сдружение с нестопанска цел „Заедно за тях“
 eik: "209064593"
 address: ул. „Петко Стайнов“ № 7, п.к. 9009, гр. Варна
@@ -32,3 +32,17 @@ categories:
   - { name: Новини, slug: novini-k }
   - { name: Събития, slug: sabitiya }
   - { name: Инициативи, slug: initsiativi }
+en:
+  tagline: Parents of the children at CSOP Varna
+  about: An association of the parents of children at the Centre for Special Educational Support – Varna. Together we do more for our children.
+  address: 7 Petko Staynov St., 9009 Varna, Bulgaria
+  menu:
+    - { text: Home, link: /en/ }
+    - { text: About us, link: /en/#about }
+    - { text: Our aims, link: /en/#aims }
+    - { text: Contact, link: /en/#contact }
+  join_button: { text: How to help, link: /en/#help }
+  people:
+    - { role: Chair of the Board, name: Svetlana Yordanova }
+    - { role: Board member, name: Denitsa Yaneva }
+    - { role: Board member, name: Diana Markova-Vangelova }

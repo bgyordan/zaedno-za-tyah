@@ -11,11 +11,14 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/admin/pro/config.yml"]
   },
-  // Формата за контакт е изключена: csop-varna.bg ползва Google Workspace за поща и Cloudflare Email Routing
-  // не може да се включи без да се сменят MX записите. При собствен домейн – виж README.
+  // Формата за контакт праща писма през Cloudflare Email Routing, включен само за поддомейна zaedno.csop-varna.bg
+  // (пощата на csop-varna.bg в Google Workspace не се пипа). Получателят трябва да е потвърден адрес в Email Routing.
+  "send_email": [{ "name": "MAIL", "destination_address": "zaednozatqh@gmail.com" }],
   // Admin panel editors and sessions. Wrangler creates the namespace on the first deploy.
   "kv_namespaces": [{ "binding": "USERS" }],
   "vars": {
+    "CONTACT_TO": "zaednozatqh@gmail.com",
+    "CONTACT_FROM": "forma@zaedno.csop-varna.bg",
     "REPO": "bgyordan/zaedno-za-tyah",
     // GitHub OAuth app „Заедно за тях – админ панел“ (bgyordan) Client ID не е тайна.
     "GITHUB_CLIENT_ID": "Ov23liVb86XNIWpnwiPr"

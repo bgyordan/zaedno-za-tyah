@@ -44,6 +44,7 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     slug: z.string(),
+    lang: z.enum(['bg', 'en']).optional(),
     description: z.string().optional(),
     hero: z.object({
       style: z.string().optional(),
