@@ -13,7 +13,11 @@ interface Env {
   REPO?: string;         // owner/name of the content repository
   USERS?: KVNamespace;   // admin panel: editors, sessions, saved GitHub key
   GITHUB_SAVE_TOKEN?: string; // long-lived fine-grained token (Contents: read/write on the repo) used for editors' saves
+  TURNSTILE_SECRET?: string;  // secret of the Turnstile widget „Заедно за тях – форма“ (contact form bot check)
 }
+
+const CONTACT_LIMIT = 3;       // messages per hour from one IP address
+const CONTACT_MIN_MS = 3000;   // forms sent faster than this after opening are from bots
 
 const SESSION = 'zaedno_session';
 const getCookie = (req: Request, name: string) =>
@@ -376,6 +380,10 @@ async function contact(request: Request, env: Env): Promise<Response> {
   const f = await request.formData().catch(() => null);
   if (!f) return json({ error: 'Bad request' }, 400);
   if (clean(f.get('website'), 100)) return json({ ok: true }); // honeypot
+  // Time trap: the page stamps the moment it was opened; bots post instantly or without running the script.
+  const opened = Number(clean(f.get('t'), 20));
+  const age = Date.now() - opened;
+  if (!opened || age < CONTACT_MIN_MS || age > 2 * 86400000) return json({ ok: true });
   const name = clean(f.get('name'), 120).replace(/\n/g, ' ');
   const email = clean(f.get('email'), 200).replace(/\s/g, '');
   const phone = clean(f.get('phone'), 40).replace(/\n/g, ' ');
@@ -383,6 +391,24 @@ async function contact(request: Request, env: Env): Promise<Response> {
   const message = clean(f.get('message'), 5000);
   if (!name || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'Моля, попълнете задължителните полета. / Please fill in the required fields.' }, 400);
   if (!env.MAIL || !env.CONTACT_TO || !env.CONTACT_FROM) return json({ error: 'Формата още не е настроена.' }, 503);
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  // Cloudflare Turnstile – invisible „is it a person“ check (skipped only until the secret is set).
+  if (env.TURNSTILE_SECRET) {
+    const body = new FormData();
+    body.append('secret', env.TURNSTILE_SECRET);
+    body.append('response', clean(f.get('cf-turnstile-response'), 4096));
+    if (ip) body.append('remoteip', ip);
+    const v = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body })
+      .then((r) => r.json() as Promise<{ success?: boolean; hostname?: string }>).catch(() => ({ success: false }));
+    if (!v.success || (v.hostname && v.hostname !== new URL(request.url).hostname)) return json({ error: 'bot', code: 'bot' }, 403);
+  }
+  // Rate limit: at most CONTACT_LIMIT messages per hour from one address.
+  if (env.USERS && ip) {
+    const key = `rl:contact:${ip}:${Math.floor(Date.now() / 3600000)}`;
+    const n = Number((await env.USERS.get(key)) || 0);
+    if (n >= CONTACT_LIMIT) return json({ error: 'limit', code: 'limit' }, 429);
+    await env.USERS.put(key, String(n + 1), { expirationTtl: 3700 });
+  }
 
   const msg = createMimeMessage();
   msg.setSender({ name: 'Сайт „Заедно за тях“', addr: env.CONTACT_FROM });
