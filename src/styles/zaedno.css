@@ -176,3 +176,6 @@ a.card:hover { border-color: var(--accent); }
 .langsw:hover, .langsw:focus-visible { background: rgba(255, 255, 255, .14); color: #fff; }
 @media (max-width: 640px) { .tb-right { gap: .6rem; } .tb-right .textsize { font-size: 0; } .tb-right .textsize span { font-size: .95rem; } }
 @media (max-width: 640px) { .topbar a.tb-item[href^="mailto:"], .topbar a.tb-item[href^="tel:"] { display: none; } }
+.tb-fb { display: inline-flex; align-items: center; gap: .35rem; }
+.tb-fb svg { flex: none; }
+@media (max-width: 640px) { .tb-fb span { display: none; } .tb-fb { padding: .25rem .45rem; } }
