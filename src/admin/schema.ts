@@ -43,7 +43,7 @@ export const SECTION_TYPES: Record<string, { name: string; icon: string; desc: s
     { key: 'note', label: 'Бележка под картите', type: 'text' },
   ] },
   stats: { name: 'Числа', icon: '🔢', desc: 'Големи числа с кратко описание', fields: [label, heading, stats] },
-  mission: { name: 'Тъмно каре', icon: '🟩', desc: 'Тъмно тюркоазено каре с текст и числа', fields: [label, heading, { key: 'text', label: 'Текст', type: 'textarea' }, stats] },
+  mission: { name: 'Тъмно каре', icon: '🟩', desc: 'Тъмно каре с текст и числа', fields: [label, heading, { key: 'text', label: 'Текст', type: 'textarea' }, stats] },
   list: { name: 'Списък', icon: '📋', desc: 'Номериран списък или етикети', fields: [
     label, heading,
     { key: 'style', label: 'Вид', type: 'select', options: [{ value: 'values', label: 'Номериран списък' }, { value: 'chips', label: 'Етикети' }] },

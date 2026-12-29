@@ -1,0 +1,147 @@
+/* ==========================================================================
+   „Нишката“ — бяло, тъмно синьо и червена прежда; ръкописни заглавия.
+   Зарежда се последен. Горе са цветовете и шрифтът за целия сайт, надолу – само началната страница (.nk).
+   ========================================================================== */
+:root {
+  --bg: #ffffff; --paper: #ffffff; --cream: #fdf3f1;
+  --ink: #1b2350; --muted: #4d557a; --line: #dfe2ee;
+  --accent: #d81e46; --accent-d: #b01538; --accent-soft: #ffe3e8;
+  --deep: #1b2350; --deep-d: #141a3e; --sun: #ffb71f; --sun-l: #ffd98a;
+  --head: 'Shantell Sans Variable', 'Sofia Sans', system-ui, sans-serif;
+  --dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10.6 1.4c4.6.4 8.4 3.6 8 8.4-.4 4.9-4.6 8.9-9.3 8.6C4.4 18 1 14.4 1.4 9.7 1.8 4.9 5.9 1 10.6 1.4z' fill='%23d81e46'/%3E%3C/svg%3E");
+}
+h1, h2, h3, h4 { letter-spacing: -.02em; }
+h3 { line-height: 1.15; }
+.brand-name b { font-size: 1.5rem; }
+.footer-brand b { white-space: nowrap; font-size: 1.4rem; }
+.nav > ul > li > a { white-space: nowrap; }
+
+.nk { position: relative; overflow: clip; padding-bottom: 1px; }
+.nk-thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.nk-thread path { stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
+.nk > section { position: relative; }
+.pom { display: block; }
+.nk-h { font-size: clamp(2.2rem, 4.2vw, 3.5rem); font-weight: 700; line-height: 1.04; margin: 0; }
+.nk h2 em, .nk h1 em { color: inherit; }
+.nk-link { color: var(--ink); font-weight: 600; }
+.nk-link:hover { color: var(--accent); }
+
+/* начало */
+.nk-hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 2.5rem; padding-top: 3.25rem; padding-bottom: 2rem; }
+.nk-hero-text { flex: 1 1 0; min-width: 0; }
+.nk h1 { font-size: clamp(3.9rem, 10.6vw, 9rem); line-height: .93; letter-spacing: -.035em; margin: 0; }
+.nk-lead { font-size: 1.3rem; line-height: 1.5; max-width: 34rem; margin-top: 5.2rem; }
+.nk-lead p:last-child { margin: 0; }
+.nk-hero .btns { margin-top: 1.75rem; }
+.nk .btn { border-radius: 30px 24px 32px 22px; }
+.nk .btn.ghost { background: #fff; border-color: var(--ink); border-radius: 24px 30px 22px 32px; }
+.nk .btn.ghost:hover { background: var(--ink); }
+.nk-photo { position: relative; flex: 0 1 25rem; margin: .4rem 1.6rem 3rem 0; }
+.nk-photo > img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 47% 53% 42% 58% / 40% 44% 56% 60%; }
+.nk-logo { aspect-ratio: 4 / 5; display: grid; place-items: center; background: #fff3cf; border-radius: 47% 53% 42% 58% / 40% 44% 56% 60%; }
+.nk-logo img { width: 66%; }
+.nk-photo .pom { position: absolute; }
+.nk-p1 { width: 40%; left: -13%; bottom: -5%; }
+.nk-p2 { width: 31%; right: -11%; top: -5%; }
+.nk-p3 { width: 25%; left: 20%; bottom: -13%; }
+
+/* какво правим */
+.nk-do { padding-top: 2.5rem; padding-bottom: 3rem; }
+.nk-do .nk-h { margin-bottom: 1.5rem; }
+.nk-do-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.nk-do-item .pom { width: 8rem; margin: 0 0 .9rem 2.4rem; }
+.nk-do-item h3 { font-size: 1.75rem; margin: 0 0 .5rem; }
+.nk-do-item h3 a { color: inherit; }
+.nk-do-item p { margin: 0; line-height: 1.5; }
+.nk-note { margin: 1.75rem 0 0; }
+.nk-note a { color: var(--ink); font-weight: 600; }
+
+/* снимки */
+.nk-photos { padding-top: 6.5rem; padding-bottom: 2.5rem; }
+.nk-photos .nk-h { margin-bottom: 2.5rem; }
+.nk-photos-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.75rem; align-items: start; }
+.nk-photos figure { margin: 0; background: #fff; padding: .7rem .7rem 1.1rem; box-shadow: 0 6px 22px rgba(27, 35, 80, .18); }
+.nk-photos figure img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.nk-photos figure:nth-child(4n+1) { transform: rotate(-3deg); }
+.nk-photos figure:nth-child(4n+2) { transform: rotate(2deg); margin-top: 1.5rem; }
+.nk-photos figure:nth-child(4n+3) { transform: rotate(-1.5deg); margin-top: 2rem; }
+.nk-photos figure:nth-child(4n) { transform: rotate(3deg); margin-top: .9rem; }
+
+/* новини */
+.nk-news { padding-top: 2rem; padding-bottom: 3.5rem; }
+.nk-news-first { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 4rem; align-items: start; }
+.nk-news-first h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); font-weight: 700; line-height: 1.06; margin: 0; }
+.nk-news-first h2 a { color: inherit; text-decoration: none; }
+.nk-news-first h2 a:hover { color: var(--accent); }
+.nk-date { color: var(--accent-d); font-weight: 600; margin-bottom: .4rem; }
+.nk-news-more { list-style: none; margin: 2.5rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.nk-news-more li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.nk-news-more a { color: inherit; font-weight: 600; text-decoration: none; }
+.nk-news-more a:hover { color: var(--accent); text-decoration: underline; }
+.nk-news-more time { color: var(--muted); }
+.nk-all { margin: 1.25rem 0 0; }
+
+/* събития */
+.nk > .sec-events { padding: 2.5rem 0; }
+.nk .sec-events .sec-head { margin-bottom: 1.25rem; }
+.nk .sec-events .empty { border: 0; padding: 0; background: none; }
+
+/* защо сдружение */
+.nk-why { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.25rem 4rem; align-items: start; padding-top: 2.5rem; padding-bottom: 3rem; }
+.nk-why p { font-size: 1.35rem; line-height: 1.5; margin: 0; }
+
+/* как да помогнете: етикети, закачени на нишката */
+.nk-help { padding-top: 3.5rem; padding-bottom: 4rem; }
+.nk-help-head { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 4rem; align-items: end; }
+.nk-help-head p { margin: 0; }
+.nk-tags { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 6.5rem; }
+.nk-tag { display: block; container-type: inline-size; background: var(--c); color: var(--ink); text-decoration: none; text-align: center; border-radius: 90px 90px 22px 22px; padding: 2rem 1.3rem 1.9rem; }
+.nk-tag::before { content: ''; display: block; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; margin: 0 auto 1.2rem; }
+.nk-tag strong { display: block; font-family: var(--head); font-weight: 700; font-size: min(1.5rem, 10.4cqi); line-height: 1.15; letter-spacing: -.02em; }
+.nk-tag span { display: block; font-size: 1.05rem; line-height: 1.45; margin-top: .6rem; }
+.nk-tag:hover { color: var(--ink); }
+.nk-tag:hover strong { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.nk-help .btns { margin-top: 2.25rem; }
+
+/* цитат */
+.nk-quote { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-top: 6rem; padding-bottom: 2rem; }
+.nk-quote blockquote { flex: 1 1 0; margin: 0; font-family: var(--head); font-weight: 800; font-size: clamp(2.4rem, 5.1vw, 4.4rem); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+.nk-quote cite { display: block; font: 400 1.05rem/1.5 var(--sans); letter-spacing: 0; color: var(--muted); margin-top: 1rem; }
+.nk-end { flex: 0 1 17rem; width: 17rem; min-width: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nk-photo .pom { animation: nk-sway 5s ease-in-out 3; }
+  @keyframes nk-sway { 50% { transform: rotate(3deg); } }
+}
+
+@media (max-width: 1040px) {
+  .nk-do-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .nk-do-item { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.5rem; align-items: start; }
+  .nk-do-item .pom { width: 6.5rem; margin: 0; }
+  .nk-do-item h3 { padding-top: .9rem; }
+  .nk-tags { grid-template-columns: 1fr 1fr; row-gap: 4rem; }
+  .nk-photo { flex-basis: 19rem; }
+}
+@media (max-width: 760px) {
+  .nk-thread path { stroke-width: 4; }
+  .nk-hero { display: block; padding-top: 2rem; }
+  .nk h1 { font-size: clamp(3.4rem, 20vw, 7rem); }
+  .nk-lead { font-size: 1.15rem; margin-top: 3.4rem; }
+  .nk-photo { width: 78%; max-width: 20rem; margin: 3.25rem auto 2.5rem; }
+  .nk-do { padding-top: 1rem; }
+  .nk-do-item { grid-template-columns: 5rem 1fr; gap: 1rem; }
+  .nk-do-item .pom { width: 5rem; }
+  .nk-do-item h3 { font-size: 1.5rem; padding-top: .5rem; }
+  .nk-photos { padding-top: 4rem; }
+  .nk-photos-row { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .nk-news-first, .nk-why, .nk-help-head { grid-template-columns: minmax(0, 1fr); }
+  .nk-news-first h2 { font-size: clamp(1.2rem, 7.2vw, 2.6rem); }
+  .brand-name b { font-size: min(1.35rem, 6vw); }
+  .footer-brand b { font-size: min(1.6rem, 6.6vw); }
+  .footer-bottom { margin-top: 2rem; }
+  .nk-tags { grid-template-columns: 1fr; row-gap: 1.5rem; margin-top: 4rem; }
+  .nk-tag { text-align: left; border-radius: 22px; padding: 1.3rem 1.4rem; }
+  .nk-tag::before { position: absolute; display: none; }
+  .nk-quote { display: block; padding-top: 5rem; }
+  .nk-end { width: 11rem; margin: 2.5rem auto 0; }
+}

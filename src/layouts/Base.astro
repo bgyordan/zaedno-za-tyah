@@ -1,14 +1,12 @@
 ---
-import '@fontsource/nunito/cyrillic-700.css';
-import '@fontsource/nunito/latin-700.css';
-import '@fontsource/nunito/cyrillic-800.css';
-import '@fontsource/nunito/latin-800.css';
+import '@fontsource-variable/shantell-sans/wght.css';
 import '@fontsource/sofia-sans/cyrillic-400.css';
 import '@fontsource/sofia-sans/latin-400.css';
 import '@fontsource/sofia-sans/cyrillic-600.css';
 import '@fontsource/sofia-sans/latin-600.css';
 import '../styles/site.css';
 import '../styles/zaedno.css';
+import '../styles/nishka.css';
 import { settings, tel } from '../lib/util';
 import { T, type Lang } from '../lib/i18n';
 interface Props { title: string; description?: string; image?: string; lang?: Lang; }
@@ -47,7 +45,7 @@ const hasContact = !!(settings.phone || settings.email);
   <link rel="icon" href="/favicon.png" />
   <link rel="icon" href="/logo.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#1f5f5b" />
+  <meta name="theme-color" content="#1b2350" />
   <link rel="alternate" type="application/rss+xml" title={settings.site_name} href="/feed/" />
 </head>
 <body>
