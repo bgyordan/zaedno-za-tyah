@@ -1,0 +1,201 @@
+---
+// Началната страница: една нишка прежда минава през всичко и го свързва.
+// Съдържанието идва от src/content/pages/home.yml (редактира се от админ панела) – тук е само видът му.
+// Етикетите в „Как да помогнете“ се взимат от картите на страница pomognete.yml, за да не се пишат два пъти.
+import { getCollection, getEntry } from 'astro:content';
+import { accent, md, mdInline, fmtDate, postUrl } from '../../lib/util';
+import Sections from '../Sections.astro';
+import Pom from './Pom.astro';
+const { page } = Astro.props as { page: any };
+const { hero, sections } = page;
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const help = (await getEntry('pages', 'pomognete'))?.data.sections.find((s: any) => s.type === 'cards');
+const helpItems = ((help?.items || []) as any[]).filter((i) => i && typeof i === 'object' && i.title);
+const yarn = ['#d81e46', '#ffb71f', '#35b9b2', '#8a6be0'];
+const tags = ['#ffe3a3', '#bdeeea', '#ffd0d8', '#ddd3fb'];
+const cut = (t: string, n: number) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t);
+// Празна секция не оставя празно място.
+const shown = sections.filter((s: any) => !(s.type === 'posts' && !posts.length) && !(s.type === 'gallery' && !(s.images || []).length));
+---
+<div class="nk" data-nishka>
+  <svg class="nk-thread" aria-hidden="true"><path fill="none" /></svg>
+
+  <section class="nk-hero wrap" data-t="hero">
+    <div class="nk-hero-text">
+      <h1 set:html={accent(hero.title).replace('<em>', '<br><em>')} />
+      {hero.text && <div class="nk-lead" set:html={md(hero.text)} />}
+      {hero.buttons && <div class="btns">{hero.buttons.map((b: any) => <a class={b.outline ? 'btn ghost' : 'btn'} href={b.link}>{b.text}</a>)}</div>}
+    </div>
+    <div class="nk-photo" data-t="photo">
+      {hero.image
+        ? <img src={hero.image} alt={hero.subtitle || ''} fetchpriority="high" />
+        : <div class="nk-logo"><img src="/logo.svg" alt="" /></div>}
+      <Pom seed={17} color="#35b9b2" class="nk-p1" strands={84} />
+      <Pom seed={91} color="#ffb71f" class="nk-p2" />
+      <Pom seed={33} color="#8a6be0" class="nk-p3" strands={68} />
+    </div>
+  </section>
+
+  {shown.map((s: any, si: number) => {
+    if (s.type === 'cards') return (
+      <section class="nk-do wrap" id={s.anchor || undefined}>
+        {s.heading && <h2 class="nk-h" set:html={accent(s.heading)} />}
+        <div class="nk-do-grid">
+          {(s.items || []).map((it: any, i: number) => (
+            <div class="nk-do-item">
+              <Pom seed={i * 13 + 5} color={yarn[i % yarn.length]} data-t="knot" />
+              <div>
+                <h3>{it.link ? <a href={it.link}>{it.title}</a> : it.title}</h3>
+                {it.text && <p set:html={mdInline(it.text)} />}
+              </div>
+            </div>
+          ))}
+        </div>
+        {s.note && <p class="nk-note" set:html={mdInline(s.note)} />}
+      </section>
+    );
+    if (s.type === 'gallery') return (
+      <section class="nk-photos wrap" data-t="photos">
+        {s.heading && <h2 class="nk-h" set:html={accent(s.heading)} />}
+        <div class="nk-photos-row">
+          {s.images.map((im: any) => <figure><img src={im.src} alt={im.caption || ''} loading="lazy" decoding="async" /></figure>)}
+        </div>
+      </section>
+    );
+    if (s.type === 'posts') {
+      const [first, ...more] = posts.slice(0, Math.max(1, s.count || 3));
+      return (
+        <section class="nk-news wrap">
+          <div class="nk-news-first">
+            <h2><a href={postUrl(first.id)}>{first.data.title}</a></h2>
+            <div>
+              <p class="nk-date"><time datetime={first.data.date.toISOString()}>{fmtDate(first.data.date)}</time></p>
+              {first.data.excerpt && <p>{cut(first.data.excerpt, 260)}</p>}
+              <p><a class="nk-link" href={postUrl(first.id)}>Прочетете новината</a></p>
+            </div>
+          </div>
+          {more.length > 0 && (
+            <ul class="nk-news-more">
+              {more.map((p) => <li><a href={postUrl(p.id)}>{p.data.title}</a> <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time></li>)}
+            </ul>
+          )}
+          <p class="nk-all"><a class="nk-link" href="/novini/">Всички новини</a></p>
+        </section>
+      );
+    }
+    if (s.type === 'mission') return (
+      <section class="nk-why wrap">
+        {s.heading && <h2 class="nk-h" set:html={accent(s.heading)} />}
+        {s.text && <p>{s.text}</p>}
+      </section>
+    );
+    if (s.type === 'cta') return (
+      <section class="nk-help wrap">
+        <div class="nk-help-head">
+          {s.heading && <h2 class="nk-h" set:html={accent(s.heading)} />}
+          {s.text && <p>{s.text}</p>}
+        </div>
+        {helpItems.length > 0 && (
+          <div class="nk-tags">
+            {helpItems.map((it: any, i: number) => (
+              <a class="nk-tag" href={it.link || '/pomognete/'} style={`--c:${tags[i % tags.length]}`} data-t="tag">
+                <strong>{it.title}</strong>
+                {it.text && <span>{it.text}</span>}
+              </a>
+            ))}
+          </div>
+        )}
+        {s.buttons && <div class="btns">{s.buttons.map((b: any) => <a class="btn" href={b.link}>{b.text}</a>)}</div>}
+      </section>
+    );
+    if (s.type === 'quote') return (
+      <section class="nk-quote wrap">
+        <blockquote data-t="quote">{s.text}{s.cite && <cite>{s.cite}</cite>}</blockquote>
+        <Pom seed={17} color="#d81e46" class="nk-end" strands={84} width={3.2} data-t="end" />
+      </section>
+    );
+    return <Sections sections={[s]} />;
+  })}
+</div>
+
+<script>
+  // Нишката се чертае според истинските места на заглавието, снимката, помпоните и етикетите.
+  // Така остава вярна на телефон, при „По-едър текст“ и когато текстовете се сменят от админ панела.
+  // Без JavaScript страницата е същата, само без нишка.
+  const root = document.querySelector<HTMLElement>('[data-nishka]');
+  const svg = root?.querySelector<SVGSVGElement>('.nk-thread');
+  const path = svg?.querySelector('path');
+  if (root && svg && path) {
+    type R = { l: number; r: number; t: number; b: number; x: number; y: number; w: number; h: number };
+    const draw = () => {
+      const o = root.getBoundingClientRect(); const W = o.width;
+      const box = (e: Element): R => { const b = e.getBoundingClientRect(); const l = b.left - o.left, t = b.top - o.top; return { l, t, r: l + b.width, b: t + b.height, x: l + b.width / 2, y: t + b.height / 2, w: b.width, h: b.height }; };
+      const all = (n: string) => [...root.querySelectorAll(`[data-t="${n}"]`)].map(box);
+      const one = (sel: string) => { const e = root.querySelector(sel); return e ? box(e) : null; };
+      const n = (v: number) => v.toFixed(1); const p = (x: number, y: number) => `${n(x)} ${n(y)}`;
+      const h1 = one('.nk-hero h1'), lead = one('.nk-lead') || one('.nk-hero .btns'), photo = one('[data-t="photo"]'), knots = all('knot');
+      const row = one('.nk-photos-row'), tags = all('tag'), end = one('[data-t="end"]'), quote = one('[data-t="quote"]');
+      const out = Math.max(60, W * 0.06); let d = '';
+      const flat = knots.length > 1 && Math.abs(knots[0].y - knots[knots.length - 1].y) < 20; // помпоните са на един ред
+      let link = false; // хероят и помпоните са една непрекъсната нишка
+      if (h1 && photo) {
+        const wide = photo.t < h1.b; // снимката е до текста, а не под него
+        const y = lead ? (h1.b + lead.t) / 2 : h1.b + 20;
+        if (wide) {
+          const lx = Math.min(h1.l + h1.w * 0.84, photo.l - 110), x0 = Math.min(h1.l + 104, lx - 230), L = (lx - 167 - x0) / 3;
+          d += `M${p(x0, y + 8)} C${p(x0 + L, y + 8 - L * 0.12)} ${p(lx - 167 - L, y + 8 + L * 0.22)} ${p(lx - 167, y + 8)}`;
+          d += ` C${p(lx - 67, y - 14)} ${p(lx + 33, y - 60)} ${p(lx + 33, y)} C${p(lx + 33, y + 56)} ${p(lx - 47, y + 56)} ${p(lx - 32, y)}`;
+          d += ` C${p(lx - 14, y - 76)} ${p(photo.l - 50, y - 16)} ${p(photo.l + 20, y + 30)}`;
+          // зад снимката, навън вдясно, примка и обратно към помпоните
+          const ax = photo.x + photo.w * 0.26, ay = photo.b + 6;
+          d += ` C${p(photo.l + 150, y + 120)} ${p(ax - 170, ay + 10)} ${p(ax, ay)}`;
+          d += ` C${p(ax + 150, ay - 10)} ${p(ax + 220, ay - 130)} ${p(ax + 160, ay - 170)}`;
+          d += ` C${p(ax + 110, ay - 200)} ${p(ax + 60, ay - 90)} ${p(ax + 140, ay + 10)}`;
+          link = flat;
+          if (!flat) d += ` C${p(ax + 180, ay + 60)} ${p(W, ay + 90)} ${p(W + out, ay + 96)}`;
+        } else {
+          d += `M${p(h1.l + 70, y + 2)} C${p(W * 0.4, y - 8)} ${p(W * 0.6, y + 10)} ${p(W + out, y - 26)}`;
+          d += ` M${p(W + out, photo.t + photo.h * 0.2)} C${p(photo.r, photo.t + photo.h * 0.1)} ${p(photo.x + 40, photo.y)} ${p(photo.x, photo.b - 20)}`;
+          link = true;
+        }
+      }
+      if (knots.length) {
+        const seq = flat ? [...knots].reverse() : knots;
+        const f = seq[0], z = seq[seq.length - 1];
+        if (flat) {
+          d += link ? ` C${p(photo!.x + photo!.w * 0.26 + 220, photo!.b + 110)} ${p(f.r + 150, f.y - 14)} ${p(f.x, f.y)}` : ` M${p(W + out, f.y - 90)} C${p(W, f.y - 20)} ${p(f.r + 100, f.y)} ${p(f.x, f.y)}`;
+          for (let i = 1; i < seq.length; i++) { const a = seq[i - 1], b = seq[i], m = (a.x - b.x) / 3, s = i % 2 ? 16 : -14; d += ` C${p(a.x - m, a.y + s)} ${p(b.x + m, b.y - s)} ${p(b.x, b.y)}`; }
+        } else {
+          d += link ? ` C${p(photo!.x - 40, photo!.b + 40)} ${p(f.x + 20, f.y - 90)} ${p(f.x, f.y)}` : ` M${p(-out, f.y - 80)} C${p(0, f.y - 60)} ${p(f.x, f.y - 60)} ${p(f.x, f.y)}`;
+          for (let i = 1; i < seq.length; i++) { const a = seq[i - 1], b = seq[i], m = (b.y - a.y) / 3, s = i % 2 ? 12 : -12; d += ` C${p(a.x + s, a.y + m)} ${p(b.x - s, b.y - m)} ${p(b.x, b.y)}`; }
+        }
+        if (row) {
+          const g = row.t - z.y;
+          d += ` C${p(z.x - 90, z.y + 14)} ${p(-out, z.y + g * 0.2)} ${p(-out * 0.7, z.y + g * 0.5)}`;
+          d += ` C${p(-out * 0.4, z.y + g * 0.85)} ${p(W * 0.2, row.t - 6)} ${p(W * 0.45, row.t + 26)} S${p(W * 0.9, row.t + 24)} ${p(W + out, row.t - 34)}`;
+        } else d += ` C${p(z.x - 90, z.y + 14)} ${p(0, z.y + 40)} ${p(-out, z.y + 90)}`;
+      }
+      if (tags.length) {
+        const rows = [...new Map(tags.map((t) => [Math.round(t.t / 10), t.t])).values()];
+        if (rows.length < tags.length) {
+          for (const t of rows) d += ` M${p(W + out, t - 60)} C${p(W * 0.8, t + 12)} ${p(W * 0.65, t + 22)} ${p(W * 0.5, t + 22)} S${p(W * 0.18, t + 12)} ${p(-out, t - 56)}`;
+        } else {
+          const x = tags[0].l + Math.min(64, tags[0].w * 0.2);
+          d += ` M${p(W + out, tags[0].t - 60)} C${p(W * 0.7, tags[0].t - 30)} ${p(x, tags[0].t - 50)} ${p(x, tags[0].t + 20)} L${p(x, tags[tags.length - 1].b - 20)}`;
+        }
+      }
+      if (end && quote) {
+        const t = Math.min(end.t, quote.t);
+        if (end.l > quote.l + 40 && end.t < quote.b) d += ` M${p(-out, t - 100)} C${p(W * 0.16, t - 14)} ${p(W * 0.32, t - 26)} ${p(W * 0.46, t - 58)} S${p(end.x - 60, t - 60)} ${p(end.x, end.y)}`;
+        else d += ` M${p(-out, t - 60)} C${p(W * 0.3, t - 10)} ${p(W * 0.6, t - 60)} ${p(W + out, t - 34)} M${p(W + out, quote.b + 4)} C${p(W * 0.8, quote.b + 30)} ${p(end.x + 60, end.t)} ${p(end.x, end.y)}`;
+      }
+      svg.setAttribute('viewBox', `0 0 ${n(W)} ${n(o.height)}`);
+      path.setAttribute('d', d);
+    };
+    let q = 0; const later = () => { cancelAnimationFrame(q); q = requestAnimationFrame(draw); };
+    new ResizeObserver(later).observe(root);
+    document.fonts?.ready.then(later);
+    root.querySelectorAll('img').forEach((i) => i.complete || i.addEventListener('load', later));
+    draw();
+  }
+</script>
